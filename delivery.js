@@ -3,11 +3,13 @@
 let DLV=null,DLVO=null;
 fetch('data/delivery.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(isObj(j)&&isArr(j.services)){DLV=j;dlvLinks();if(/^#(stores|list|fridge)?$/.test(location.hash||''))render()}}).catch(()=>{});
 const unk=v=>isStr(v)&&v.trim()?v:'不明';
+// v73：キャンペーン欄。文字列は今までどおり常時表示。{text,from,until} ならお店のお知らせと同じく until の当日まで（翌日以降は出さない）
+function campaignText(s,d){const c=s&&s.campaign;if(isStr(c))return c.trim();if(isArr(c))return c.map(x=>campaignText({campaign:x},d)).filter(Boolean).join('／');if(isObj(c)){const text=isStr(c.text)?c.text:'';if(!text)return '';return noticeHit({text,from:c.from,until:c.until},d||today())?text:'';}return '';}
 const dlvOk=s=>/^○/.test(s.covers_home||'')?'ok':/^×/.test(s.covers_home||'')?'ng':'unk';
 function dlvCard(s){const st=dlvOk(s),u=(s.urls||[]).map(shopUrl).find(Boolean)||(s.urls||[]).map(safeUrl).find(Boolean),op=DLVO===s.id;
  return `<div class="card dlv ${st}"><div class="dlvh" data-dlv="${esc(s.id)}">${s.rank?`<span class="tag rk">おすすめ${s.rank}</span> `:''}<b>${esc(s.name)}</b> <span class="tag">${st==='ok'?'✅ 武庫之荘駅の近くに届く':st==='ng'?'✖ エリア外':'❓ 要確認'}</span> ${op?'▲':'▼'}</div>
  <div class="muted">送料：${esc(unk(s.fee))}</div><div class="muted">送料無料：${esc(unk(s.free_threshold))}</div>
- ${op?`<table class="dlvt">${[['最低注文',s.min_order],['届く早さ',s.cutoff_to_delivery],['支払い',s.payment],['会員',s.membership],['ほかの料金',s.other_fees],['キャンペーン',s.campaign],['届く範囲',s.covers_home],['近くのお店',(s.related_stores||[]).join('、')]].filter(([k,v])=>k!=='キャンペーン'||v).map(([k,v])=>`<tr><th>${k}</th><td>${esc(unk(v))}</td></tr>`).join('')}</table>`:`<div class="muted">最低注文：${esc(unk(s.min_order))}／届く早さ：${esc(unk(s.cutoff_to_delivery)).slice(0,60)}</div>`}
+ ${op?`<table class="dlvt">${[['最低注文',s.min_order],['届く早さ',s.cutoff_to_delivery],['支払い',s.payment],['会員',s.membership],['ほかの料金',s.other_fees],['キャンペーン',campaignText(s)],['届く範囲',s.covers_home],['近くのお店',(s.related_stores||[]).join('、')]].filter(([k,v])=>k!=='キャンペーン'||v).map(([k,v])=>`<tr><th>${k}</th><td>${esc(unk(v))}</td></tr>`).join('')}</table>`:`<div class="muted">最低注文：${esc(unk(s.min_order))}／届く早さ：${esc(unk(s.cutoff_to_delivery)).slice(0,60)}</div>`}
  <div class="muted">確認日：${esc(ckDate(s.checked_at)||'不明')}</div>${u?`<div class="row"><a class="chip" target="_blank" rel="noopener" href="${esc(u)}">公式ページ</a></div>`:''}</div>`}
 function dlvHtml(){if(!DLV)return '';const ok=DLV.services.filter(s=>dlvOk(s)==='ok'),un=DLV.services.filter(s=>dlvOk(s)==='unk'),ng=DLV.services.filter(s=>dlvOk(s)==='ng');
  return `<h2>🚚 宅配・ネットスーパー（武庫之荘駅の近く）</h2><div class="muted">${esc(DLV.note||'')}（確認日 ${esc(ckDate(DLV.checked_at)||'不明')}）。タップでくわしく。</div>
