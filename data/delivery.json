@@ -1,6 +1,6 @@
 {
  "source": "宅配・ネットスーパー情報（武庫之荘駅の近く基準）。docs/宅配情報.json から作成。週1回のお店情報の見直しで、このファイル（app/data/delivery.json）も確認・更新する。確認できない項目は「不明」。",
- "checked_at": "2026-12-06",
+ "checked_at": "2026-12-13",
  "area": "兵庫県尼崎市武庫之荘（参考: 尼崎・西宮・伊丹）",
  "note": "公式ページで確認できた内容のみ。確認できない項目は「不明」。料金は改定されることがあるので、注文画面で再確認すること。",
  "assumed_address": "兵庫県尼崎市 武庫之荘駅の近く",
@@ -26,7 +26,7 @@
     "https://www.super-fresco.co.jp/wp/wp-content/uploads/2025/10/11c0a0af7dac7cff83b4668a7e00bac6.pdf"
    ],
    "rank": 1,
-   "checked_at": "2026-11-29"
+   "checked_at": "2026-12-13"
   },
   {
    "id": "coop-kobe-kohai",
@@ -41,7 +41,7 @@
    "covers_mukonoso": "対応（公式: お届けエリア 兵庫県全域）",
    "fee": "個配利用料 231円（税込）/週。注文がない週も115円。協同購入グループ・めーむひろば（店舗受取）は無料",
    "free_threshold": "なし（育児サポートで無料/114円、65サポート等で114円）",
-   "cutoff_to_delivery": "週1回、地域ごとに決まった曜日・時間帯に配達（締切は不明）",
+   "cutoff_to_delivery": "週1回、地域ごとに決まった曜日・時間帯に配達（締切は不明）。年末年始は通常配達が12/29(火)〜2027/1/9(土)お休み（12/28〜31は迎春商品などの特別配達あり・公式お知らせ 2026-11-11）",
    "min_order": "不明",
    "payment": "月まとめ請求、口座振替（毎月5日引落し）",
    "membership": "組合員加入が必要（出資金あり）",
@@ -49,11 +49,12 @@
    "urls": [
     "https://www.coop-kobe.net/guide/takuhai/detail.html",
     "https://www.coop-kobe.net/guide/takuhai/merit.html",
-    "https://faq.coop-kobe.net/faq_detail.html?id=165"
+    "https://faq.coop-kobe.net/faq_detail.html?id=165",
+    "https://kobe.coop.or.jp/news/detail.php?id=149702"
    ],
    "covers_home": "○（兵庫県全域）",
    "rank": 2,
-   "checked_at": "2026-12-06"
+   "checked_at": "2026-12-13"
   },
   {
    "id": "life-netsuper",
@@ -64,8 +65,8 @@
     "ライフ 武庫川店 ほか"
    ],
    "covers_mukonoso": "不明（尼崎大西店の公式お届け先一覧に武庫之荘は無し。西宮北口店は未確認）",
-   "fee": "不明（公式ページで未確認。非公式記事では税抜2,000円以上440円〜8,000円以上無料）",
-   "free_threshold": "不明",
+   "fee": "購入金額に応じて変わる（まとめ買いで送料無料。金額は公式案内ページに記載なし、注文時に確認）",
+   "free_threshold": "まとめ買いで無料（いくらからかは公式案内ページに記載なし）",
    "cutoff_to_delivery": "当日〜（最短3時間）。1日4回：11:00〜14:00／14:00〜16:00／16:00〜18:00／18:00〜20:00",
    "min_order": "不明",
    "payment": "クレジットカード、代金引換",
@@ -78,7 +79,7 @@
    ],
    "covers_home": "○（公式の兵庫県配達エリア一覧に武庫之荘の該当地域あり。担当店舗名はページから特定できず）",
    "rank": 3,
-   "checked_at": "2026-12-06"
+   "checked_at": "2026-12-13"
   },
   {
    "id": "aeon-netsuper",
@@ -104,7 +105,12 @@
    ],
    "covers_home": "○（イオン伊丹昆陽店の公式配送エリアに 武庫之荘あり。この店の送料はログイン後でないと表示されず不明）",
    "rank": 4,
-   "checked_at": "2026-12-06"
+   "checked_at": "2026-12-13",
+   "campaign": {
+    "text": "新規のりかえキャンペーン：新規会員登録で配送料330円引きクーポン4回分（税込4,000円以上の注文に1回1枚、登録の翌月末まで）＋条件達成で最大1,000 WAON POINT（公式）",
+    "from": "2026-12-01",
+    "until": "2027-02-28"
+   }
   },
   {
    "id": "heiwado-netsuper",
@@ -131,11 +137,11 @@
     "https://www.heiwado.jp/assets/img/news/2025/pdf/0203_netsuper.pdf"
    ],
    "rank": 5,
-   "checked_at": "2026-12-06"
+   "checked_at": "2026-12-13"
   },
   {
    "id": "amazon-life",
-   "name": "Amazon上のライフネットスーパー",
+   "name": "Amazon上のライフネットスーパー（2027/3/24までに終了予定）",
    "related_stores": [
     "ライフ各店"
    ],
@@ -146,13 +152,14 @@
    "min_order": "なし",
    "payment": "不明（Amazonの支払方法）",
    "membership": "Amazonアカウント（プライムで割安）",
-   "other_fees": "不在時はキャンセル・置き配不可",
+   "other_fees": "不在時はキャンセル・置き配不可。ライフ公式発表（2026-12-01）：2027年3月24日(水)までに全エリアでサービス終了（エリアごとに時期が違う）。終了後はライフ直営のネットスーパーを案内",
    "urls": [
     "https://www.aboutamazon.jp/news/guide/how-to-use-amazon-online-grocery",
-    "https://www.amazon.co.jp/life"
+    "https://www.amazon.co.jp/life",
+    "https://www.atpress.ne.jp/news/5833996"
    ],
    "covers_home": "不明（兵庫県は対象。住所での確認はAmazonログインが必要）",
-   "checked_at": "2026-12-06"
+   "checked_at": "2026-12-13"
   },
   {
    "id": "mandai-net",
@@ -174,7 +181,7 @@
     "https://www.mandai-net.co.jp/store/181.html"
    ],
    "covers_home": "不明（郵便番号検索ページが応答なし）",
-   "checked_at": "2026-12-06"
+   "checked_at": "2026-12-13"
   },
   {
    "id": "kohyo-daiei",
@@ -200,7 +207,7 @@
     "https://www.ubereats.com/jp/store/kohyo-%E6%AD%A6%E5%BA%AB%E4%B9%8B%E8%8D%98%E5%BA%97/z8rA9SVNQ1y4eIp0C5GRIQ"
    ],
    "covers_home": "×（ダイエーネットスーパーは再開しているが、担当エリアに尼崎市なし。KOHYO 武庫之荘店はUber Eatsに出店）",
-   "checked_at": "2026-12-06"
+   "checked_at": "2026-12-13"
   },
   {
    "id": "ubereats-grocery",
@@ -246,7 +253,7 @@
     "https://www.kansaisuper.jp/guide/area.php"
    ],
    "covers_home": "×（公式配送先一覧は武庫之荘1〜5丁目のみ。武庫之荘駅の近くの地域は載っていない）",
-   "checked_at": "2026-12-06"
+   "checked_at": "2026-12-13"
   },
   {
    "id": "seiyu-rakuten",
@@ -265,7 +272,7 @@
     "https://netsuper.rakuten.co.jp/seiyu/info/area28/"
    ],
    "covers_home": "×（公式の兵庫県配送エリア一覧に尼崎市なし）",
-   "checked_at": "2026-12-06"
+   "checked_at": "2026-12-13"
   }
  ],
  "not_available": [
